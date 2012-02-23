@@ -10,10 +10,10 @@ We have developed a Jmeter plugin to apply load to Cassandra.  This plugin acts 
 It is best to create your Cassandra Jmeter experiment on a laptop or desktop.  As a 100% Java application Jmeter runs on OS X, Windows and Linux.   Having created the Cassandra Jmeter jar, copy it to directory lib/ext on your laptop.  From the Jmeter home directory run bin/jmeter.  This will bring up the initial screen
 
  
-[[/jmeter_cass_zero.jpg]]
+[[/images/jmeter_cass_zero.jpg]]
 
 The first step is to add a Thread Group.  This will determine how much load is applied to Cassandra.  Increase the load by increasing the number of threads.
 
 After creating the thread group you can confirm that the Cassandra JMeter plugin has been loaded correctly.  Select the Thread Group and right click, a pul down menu will appear, select Add then Sampler.  The 7 Cassandra Samplers should be included in the list.  See the screenshot below.
 
-[[/jmeter_thread.jpg]]
+[[/images/jmeter_thread.jpg]]

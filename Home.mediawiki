@@ -11,3 +11,9 @@ It is best to create your Cassandra Jmeter experiment on a laptop or desktop.  A
 
  
 [[/jmeter_cass_zero.jpg]]
+
+The first step is to add a Thread Group.  This will determine how much load is applied to Cassandra.  Increase the load by increasing the number of threads.
+
+After creating the thread group you can confirm that the Cassandra JMeter plugin has been loaded correctly.  Select the Thread Group and right click, a pul down menu will appear, select Add then Sampler.  The 7 Cassandra Samplers should be included in the list.  See the screenshot below.
+
+[[/jmeter_thread.jpg]]

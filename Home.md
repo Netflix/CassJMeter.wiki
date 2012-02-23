@@ -36,13 +36,13 @@ Important note - when changing the values in these fields click the downarrow bu
 *maxConnsPerHost - for each server listed in the cassandraServers field JMeter will extablish this number of connections.  For example if there are 6 servers in the list and maxConnsPerHost is set to 10 then a maximum of 60 connections will be extablished.  You can test how many have actually been established using netstat -a
 
 *readConsistency / writeConsistency.  This determines what consistency level to use for reads abd writes to the cluster.  If Astyanax is selected in clientType then it must be one of:
-   CL_ONE Get confirmation from a single node (fastest) 
-   CL_TWO Get confirmation from 2 nodes
-   CL_THREE Get confirmation from 3 nodes
-   CL_QUORUM Get confirmation from the majority of nodes (don't use in multiregion) 
-   CL_EACH_QUORUM In multiregional get confirmation from quarum in each region 
-   CL_LOCAL_QUORUM In multiregional get confirmation from quarum in current region only
-   CL_ALL Get confirmation from all replicas
+    CL_ONE Get confirmation from a single node (fastest) 
+    CL_TWO Get confirmation from 2 nodes
+    CL_THREE Get confirmation from 3 nodes
+    CL_QUORUM Get confirmation from the majority of nodes (don't use in multiregion) 
+    CL_EACH_QUORUM In multiregional get confirmation from quarum in each region 
+    CL_LOCAL_QUORUM In multiregional get confirmation from quarum in current region only
+    CL_ALL Get confirmation from all replicas
 If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_QUORUM, LOCAL_QUORUM, ALL
 
 [[/images/cass_properties.jpg]]
@@ -57,11 +57,10 @@ See the screenshot below where first we specify the file to take the data from a
 
 The file wiki_example.csv must exist in the JMeter home directory.  Its format would be something like
 
-`1,my_data_aaa
-2,my_data_bbb
-3,my_data_ccc
-...
-`
+    1,my_data_aaa
+    2,my_data_bbb
+    3,my_data_ccc
+    ...
 
 
 Each time the CSV Data Set is encountered in the experiment by a thread s single line will be read and two variables called ${rowid} and ${value} will be loaded.  Each thread gets its own copy of these variables.  
@@ -93,7 +92,7 @@ Looking at the screen shot below the following fields are required
 
 The best way to determine if your Cassandra PUT has succeeded is to add a View Results Tree listener.   As always right click Thread Group -> Add -> Listener -> View Results Tree
 
-The View Results tree shows if each transaction suceeded or had an Error.  The result of running our Cassandra Put for a csv file with 25 entries is shown below.   In the sampler result we see the Row key used for the mutate, its column name and value.  It also gives the latency in miliseconds for the transaction.
+The View Results tree shows if each transaction suceeded or had an Error.  The result of running our Cassandra Put for a csv file with 25 entries is shown below.   On the left I have highlighted the success and in the sampler result I have highlighted the Row key used for the mutate, its column name and value.  Also highlighted is the latency in miliseconds for the transaction.
 
 The results can also be dumped to a file for post processing if necessary
 

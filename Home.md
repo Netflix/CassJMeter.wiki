@@ -36,6 +36,7 @@ Important note - when changing the values in these fields click the downarrow bu
 * **maxConnsPerHost** - for each server listed in the cassandraServers field JMeter will extablish this number of connections.  For example if there are 6 servers in the list and maxConnsPerHost is set to 10 then a maximum of 60 connections will be extablished.  You can test how many have actually been established using netstat -a
 
 * **readConsistency / writeConsistency**  This determines what consistency level to use for reads abd writes to the cluster.  If Astyanax is selected in clientType then it must be one of:
+
     CL_ONE Get confirmation from a single node (fastest) 
     CL_TWO Get confirmation from 2 nodes
     CL_THREE Get confirmation from 3 nodes
@@ -43,6 +44,7 @@ Important note - when changing the values in these fields click the downarrow bu
     CL_EACH_QUORUM In multiregional get confirmation from quarum in each region 
     CL_LOCAL_QUORUM In multiregional get confirmation from quarum in current region only
     CL_ALL Get confirmation from all replicas
+
 If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_QUORUM, LOCAL_QUORUM, ALL
 
 [[/images/cass_properties.jpg]]

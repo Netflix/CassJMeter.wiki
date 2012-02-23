@@ -123,11 +123,11 @@ We can check whether the rows were inserted on the Cassandra cluster using cassa
 
 If we want to put multiple colums in a single row we use the Batch Put Option.  Right click Thread Group -> Add -> Sampler -> Cassandra Batch Put.  A sample screenhot is shown below
 
-This is very similar to Put but you can specify multiple columns for the row.  The format is <column name>:<value>
+This is very similar to Put but you can specify multiple columns for the row.  The format for each column is `<column name>:<value>`
 
 [[/images/cass_batch_put.jpg]]
 
-iView Results Tree now shows us each transaction was a Batch Put and teh Sampler result has all the column names and values
+View Results Tree now shows us each transaction was a Batch Put and teh Sampler result has all the column names and values
 
 [[/images/cass_batch_put_view.jpg]]
 

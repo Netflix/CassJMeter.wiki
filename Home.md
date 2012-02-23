@@ -63,7 +63,7 @@ Looking at the screen shot below the following fields are required
 
 *COLUMN VALUE the value to store for this column, random, constant or JMeter variable
 
-*Serializers - each field needs to define the Java serializer to use when communicating with Cassandra.  Selecting the serializer is very important for correct operation.   This can be one of AsciiSerializer, BooleanSerializer, DateSerializer, BytesSerializer, CharSerializer, StringSerializer, FloatSerializer, UUIDSerializer, IntegerSerializer, DoubleSerializer, ShortSerializer, LongSerializer, BigIntegerSerializer.
+*Serializers - each field needs to define the Java serializer to use when communicating with Cassandra.  Selecting the serializer is very important for correct operation.   This can be one of **AsciiSerializer, BooleanSerializer, DateSerializer, BytesSerializer, CharSerializer, StringSerializer, FloatSerializer, UUIDSerializer, IntegerSerializer, DoubleSerializer, ShortSerializer, LongSerializer, BigIntegerSerializer.**
 
 
 [[/images/cass_put.jpg]]

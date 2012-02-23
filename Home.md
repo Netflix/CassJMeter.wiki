@@ -119,6 +119,32 @@ We can check whether the rows were inserted on the Cassandra cluster using cassa
     => (column=924, value=746573745f646174615f747474, timestamp=1330034217553000)
 
 
+# Batch Put
+
+If we want to put multiple colums in a single row we use the Batch Put Option.  Right click Thread Group -> Add -> Sampler -> Cassandra Batch Put.  A sample screenhot is shown below
+
+This is very similar to Put but you can specify multiple columns for the row.  The format is <column name>:<value>
+
+[[/images/cass_batch_put.jpg]]
+
+iView Results Tree now shows us each transaction was a Batch Put and teh Sampler result has all the column names and values
+
+[[/images/cass_batch_put_view.jpg]]
+
+Again cassandra-cli shows us our data was inserted correctly
 
 
-input data.  This is achieved using a  
+    [default@unknown] use MemberKeySp;
+    Authenticated to keyspace: MemberKeySp
+    [default@MemberKeySp] list Customer;
+    Using default limit of 100
+    -------------------
+    RowKey: 3
+    => (column=580, value=746573745f646174615f646464, timestamp=1330036037925001)
+    => (column=constant, value=746573745f646174615f646464, timestamp=1330036037925000)
+    -------------------
+    RowKey: 6
+    => (column=628, value=746573745f646174615f676767, timestamp=1330036038190001)
+    => (column=constant, value=746573745f646174615f676767, timestamp=1330036038190000)
+
+

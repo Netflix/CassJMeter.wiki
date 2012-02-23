@@ -49,7 +49,7 @@ If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_Q
 
 Once the CassandraProperties have been setup we are ready to start reading and writing the Cassandra cluster.  Let's start with PUTs, there are 3 options here, PUT, COMPOSITE_PIT and BATCH_PUT
 
-*** Put
+## Put
 
 Again right click on Thread Group -> Add -> Sampler -> Cassandra Put
 

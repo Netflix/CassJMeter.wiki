@@ -53,7 +53,20 @@ Once the CassandraProperties have been setup we are ready to start reading and w
 
 Often we want to load specific data into or get a specific row from cluster.  This is achieved using a CSV file.  As usual right click on Thread Group -> Add -> Config Element -> CSV Data Set Config.  
 
-See the screenshot below where first we specify the file to take the data from and the layout of this file.  By default fields are seperated by a comma but this can be <tab>, <space> etc.  Here we are saying each line of the file wiki_example.csv contains a rowid and the value to place in this row.   Each time the CSV Data Set is encountered in the experiment by a thread s single line will be read and two variables called ${rowid} and ${value} will be loaded.  Each thread gets its own copy of these variables.  
+See the screenshot below where first we specify the file to take the data from and the layout of this file.  By default fields are seperated by a comma but this can be <tab>, <space> etc.  Here we are saying each line of the file wiki_example.csv contains a rowid and the value to place in this row.   
+
+The file wiki_example.csv must exist in the JMeter home directory.  Its format would be something like
+
+{
+1,my_data_one
+2,my_data_two
+3,my_data_three
+...
+}
+
+
+Each time the CSV Data Set is encountered in the experiment by a thread s single line will be read and two variables called ${rowid} and ${value} will be loaded.  Each thread gets its own copy of these variables.  
+
 
 The sharing mode determines how the file is shared.  Recycle on EOF and Stop thread on EOF determine what to do when the file is exhausted.
 

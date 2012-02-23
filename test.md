@@ -1,3 +1,0 @@
-`ffff
-fffff
-ffff`

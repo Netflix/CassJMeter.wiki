@@ -57,12 +57,11 @@ See the screenshot below where first we specify the file to take the data from a
 
 The file wiki_example.csv must exist in the JMeter home directory.  Its format would be something like
 
-{
-1,my_data_one
+`1,my_data_one
 2,my_data_two
 3,my_data_three
 ...
-}
+`
 
 
 Each time the CSV Data Set is encountered in the experiment by a thread s single line will be read and two variables called ${rowid} and ${value} will be loaded.  Each thread gets its own copy of these variables.  

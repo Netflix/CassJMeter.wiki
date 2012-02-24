@@ -76,7 +76,33 @@ The sharing mode determines how the file is shared.  Recycle on EOF and Stop thr
 
 Again right click on Thread Group -> Add -> Sampler -> Cassandra Put
 
-Looking at the screen shot below the following fields are required
+We create a simple schema, with a Keyspace called MemberKeySp and a Column Family Customer
+
+    create keyspace MemberKeySp
+      with placement_strategy = 'NetworkTopologyStrategy'
+      and strategy_options = [{us-east : 3}]
+      and durable_writes = true;
+    
+    use MemberKeySp;
+    
+    create column family Customer
+      with column_type = 'Standard'
+      and comparator = 'UTF8Type'
+      and default_validation_class = 'BytesType'
+      and key_validation_class = 'UTF8Type'
+      and rows_cached = 0.0
+      and row_cache_save_period = 0
+      and keys_cached = 100000.0
+      and key_cache_save_period = 14400
+      and read_repair_chance = 0.0
+      and gc_grace = 864000
+      and min_compaction_threshold = 4
+      and max_compaction_threshold = 32
+      and replicate_on_write = false
+      and row_cache_provider = 'ConcurrentLinkedHashCacheProvider'
+      and comment = 'Customer Records';
+
+Looking at the screen shot below the following fields are required for the simple PUT
 
 * ColumnFamily specifies which column family to send the request to
 
@@ -87,6 +113,8 @@ Looking at the screen shot below the following fields are required
 * COLUMN VALUE the value to store for this column, random, constant or JMeter variable.  In the example below we have chosen a JMeter variable ${value} read from a csv file.
 
 *Serializers - each field needs to define the Java serializer to use when communicating with Cassandra.  Selecting the serializer is very important for correct operation.   This can be one of **AsciiSerializer, BooleanSerializer, DateSerializer, BytesSerializer, CharSerializer, StringSerializer, FloatSerializer, UUIDSerializer, IntegerSerializer, DoubleSerializer, ShortSerializer, LongSerializer, BigIntegerSerializer.**
+
+
 
 [[/images/cass_put.jpg]]
 
@@ -120,6 +148,11 @@ We can check whether the rows were inserted on the Cassandra cluster using cassa
     => (column=924, value=746573745f646174615f747474, timestamp=1330034217553000)
 
 
+If there is an error the left hand column will be highlighted in Red.  In this cas ethe Error Count in the Sampler Result will be non-zero.   An indication of the failure (Usually a Java stack trace) will be thrown in the Response Data window.  or example for the simple PUT if we choose BytesArraySerializer for the Value we get a NumberFormatException
+
+[[/images/cass_put_error.jpg]]
+
+
 # Batch Put
 
 If we want to put multiple colums in a single row we use the Batch Put Option.  Right click Thread Group -> Add -> Sampler -> Cassandra Batch Put.  A sample screenhot is shown below
@@ -128,7 +161,7 @@ This is very similar to Put but you can specify multiple columns for the row.  T
 
 [[/images/cass_batch_put.jpg]]
 
-View Results Tree now shows us each transaction was a Batch Put and teh Sampler result has all the column names and values
+View Results Tree now shows us each transaction was a Batch Put and the Sampler result has all the column names and values
 
 [[/images/cass_batch_put_view.jpg]]
 
@@ -151,7 +184,7 @@ Again cassandra-cli shows us our data was inserted correctly
 
 # Composite PUT
 
-Often Cassandra tables use composite columns to store data.  Consider the following example where we have a keyspace called MemberKeySp and a Column Family Customer.  The column is a composite column consisting of an Integer:UTF8
+Often Cassandra keyspaces use composite columns to store data.  Consider the following example where we have a keyspace called MemberKeySp and a Column Family Customer.  The column is a composite column consisting of an Integer:UTF8
 
     drop keyspace MemberKeySp;
     create keyspace MemberKeySp
@@ -202,6 +235,11 @@ In JMeter right click on the Thread Group -> Add -> Sampler -> Cassandra Composi
 
 [[/images/cass_comp_put.jpg]]
 
+The View Reults Tree shows the Composite Put success and the Composite Column name
+
+[[/images/cass_comp_put_view.jpg]]
+
+
 cassandra-cli shows us how these Composite Columns have been loaded
 
     [default@MemberKeySp] list Customer;
@@ -230,4 +268,35 @@ cassandra-cli shows us how these Composite Columns have been loaded
     => (column=4:comp161616, value=0ef3e0b0, timestamp=1330057016318000)
     => (column=5:comp171717, value=0fe31ebb, timestamp=1330057016429000)
     -------------------
+
+# GET
+
+The simplest form of GET that the JMeter plugin performs just fetches a single column from a row given a rowid and column name.  Looking at the screen shot below we need to specify
+
+* **ROW KEY** the rowid to use for teh get.  This can be a random number, JMeter variable or constant
+
+* **COLUMN NAME** .  The column within the row to return again, this can be a random number, JMeter variable or constant
+
+* **Key, Column and Value Serializers**  As with PUTs this can be one of **AsciiSerializer, BooleanSerializer, DateSerializer, BytesSerializer, CharSerializer, StringSerializer, FloatSerializer, UUIDSerializer, IntegerSerializer, DoubleSerializer, ShortSerializer, LongSerializer, BigIntegerSerializer.**
+
+As an example lets use the simple schema we created at the start and change the data in the csv fila (rowid, column_name, data) to give each row multiple columns
+
+    1,0,test_data_aaa
+    1,1,test_data_bbb
+    1,2,test_data_ccc
+    1,3,test_data_ddd
+    1,4,test_data_eee
+    2,0,test_data_aaa
+    2,1,test_data_bbb
+    2,2,test_data_ccc
+    2,3,test_data_ddd
+    2,4,test_data_eee
+    3,0,test_data_aaa
+    3,1,test_data_bbb
+    3,2,test_data_ccc
+    3,3,test_data_ddd
+    3,4,test_data_eee
+    4,0,test_data_aaa
+
+
 

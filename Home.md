@@ -282,9 +282,9 @@ The simplest form of Get that the JMeter plugin performs just fetches a single c
 
 [[/images/cass_get_column.jpg]]
 
-* **ROW KEY** the rowid to use for teh get.  This can be a random number, JMeter variable or constant
+* **ROW KEY** the rowid to use for the get.  This can be a random number, JMeter variable or constant
 
-* **COLUMN NAME** .  The column within the row to return again, this can be a random number, JMeter variable or constant
+* **COLUMN NAME** .  The column within the row to return. This can be a random number, JMeter variable or constant
 
 * **Key, Column and Value Serializers**  As with Put this can be one of **AsciiSerializer, BooleanSerializer, DateSerializer, BytesSerializer, CharSerializer, StringSerializer, FloatSerializer, UUIDSerializer, IntegerSerializer, DoubleSerializer, ShortSerializer, LongSerializer, BigIntegerSerializer.**
 

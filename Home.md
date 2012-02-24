@@ -20,7 +20,9 @@ After creating the thread group you can confirm that the Cassandra JMeter plugin
 
 [[/images/jmeter_thread.jpg]]
 
-The fist step in a Cassandra JMeter experiment is selecting the CassandraProperties.  This defines how Jmeter will communicate with the Cassandra cluster.  Again right click the Thread Group -> Add -> Config Element -> CassandraProperties.  Lets walk through the example screenshot
+The fist step in a Cassandra JMeter experiment is selecting the CassandraProperties.  This defines how Jmeter will communicate with the Cassandra cluster.  Again right click the Thread Group -> Add -> Config Element -> CassandraProperties.  Lets walk through an example screenshot
+
+[[/images/cass_properties.jpg]]
 
 Important note - when changing the values in these fields click the downarrow button on the left and select Edit.  You can then enter the required value.  You cannot enter the value directly.
 
@@ -37,7 +39,7 @@ Important note - when changing the values in these fields click the downarrow bu
 
 * **readConsistency / writeConsistency**  This determines what consistency level to use for reads abd writes to the cluster.  
 
-If Astyanax is selected in clientType then it must be one of
+If Astyanax is selected in clientType then Consistencies  must be one of
 
     CL_ONE Get confirmation from a single node (fastest)
     CL_TWO Get confirmation from 2 nodes
@@ -49,9 +51,7 @@ If Astyanax is selected in clientType then it must be one of
 
 If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_QUORUM, LOCAL_QUORUM, ALL
 
-[[/images/cass_properties.jpg]]
 
-Once the CassandraProperties have been setup we are ready to start reading and writing the Cassandra cluster.  Let's start with PUTs, there are 3 options here, PUT, COMPOSITE_PIT and BATCH_PUT
 
 # User defined data
 
@@ -74,6 +74,7 @@ The sharing mode determines how the file is shared.  Recycle on EOF and Stop thr
 
 [[/images/cass_csv.jpg]]
 
+Once the CassandraProperties have been setup and any potential CSV data, we are ready to start reading and writing from/to the Cassandra cluster.  Let's start with PUTs as these are needed to populate the cluster with data.
 # Put
 
 Again right click on Thread Group -> Add -> Sampler -> Cassandra Put

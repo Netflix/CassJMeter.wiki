@@ -278,7 +278,9 @@ cassandra-cli shows us how these Composite Columns have been loaded
 
 # Get
 
-The simplest form of Get that the JMeter plugin performs just fetches a single column from a row given a rowid and column name.  Looking at the screen shot below we need to specify
+The simplest form of Get that the JMeter plugin performs just fetches a single column from a row given a rowid and column name.  Looking at the screen shot we need to specify
+
+[[/images/cass_get_column.jpg]]
 
 * **ROW KEY** the rowid to use for teh get.  This can be a random number, JMeter variable or constant
 
@@ -328,11 +330,7 @@ We then use a simple JMeter Put to load the data into the Customer Column Family
     => (column=4, value=746573745f646174615f656565, timestamp=1330065403369000)
     ...
 
-Now lets use the simple Get to extract just column 2 from the first 25 rows.  Here is a screenshot of the  Cassandra Get Sampler
-
-[[/images/cass_get_column.jpg]]
-
-The reults of the Get will be in the Response window of the View Response Tree Listener in this case the single column value
+In our screenshot example we use the simple Get to extract just column 2 from the first 25 rows.  The reults of the Get will be in the Response window of the View Response Tree Listener in this case the single column value
 
 [[/images/cass_get_view.jpg]]
 

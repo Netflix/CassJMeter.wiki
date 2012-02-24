@@ -298,5 +298,33 @@ As an example lets use the simple schema we created at the start and change the 
     3,4,test_data_eee
     4,0,test_data_aaa
 
+We then use a simple JMeter PUT to load the data into the Customer Column Family.  cassandra-cli shows that each row now has 5 columns
+
+    [default@MemberKeySp] list Customer;
+    Using default limit of 100
+    -------------------
+    RowKey: 3
+    => (column=0, value=746573745f646174615f616161, timestamp=1330065401292000)
+    => (column=1, value=746573745f646174615f626262, timestamp=1330065401402000)
+    => (column=2, value=746573745f646174615f636363, timestamp=1330065401508000)
+    => (column=3, value=746573745f646174615f646464, timestamp=1330065401620000)
+    => (column=4, value=746573745f646174615f656565, timestamp=1330065401726000)
+    -------------------
+    RowKey: 6
+    => (column=0, value=746573745f646174615f616161, timestamp=1330065402935000)
+    => (column=1, value=746573745f646174615f626262, timestamp=1330065403040000)
+    => (column=2, value=746573745f646174615f636363, timestamp=1330065403150000)
+    => (column=3, value=746573745f646174615f646464, timestamp=1330065403259000)
+    => (column=4, value=746573745f646174615f656565, timestamp=1330065403369000)
+    ...
+
+Now lets use the simple GET to extract just column 2 from the first 25 rows.  Here is a screenshot of the  Cassandra Get Sampler
+
+[[/images/cass_get_column.jpg]]
+
+The reults of the GET will be in the Response window of the View Response Tree Listener in this case the single column value
+
+[[/images/cass_get_view.jpg]]
+
 
 

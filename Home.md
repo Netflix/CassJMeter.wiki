@@ -281,22 +281,25 @@ The simplest form of GET that the JMeter plugin performs just fetches a single c
 
 As an example lets use the simple schema we created at the start and change the data in the csv fila (rowid, column_name, data) to give each row multiple columns
 
-    1,0,test_data_aaa
+    1,0,test_data_bbb
     1,1,test_data_bbb
-    1,2,test_data_ccc
-    1,3,test_data_ddd
-    1,4,test_data_eee
-    2,0,test_data_aaa
-    2,1,test_data_bbb
+    1,2,test_data_bbb
+    1,3,test_data_bbb
+    1,4,test_data_bbb
+    2,0,test_data_ccc
+    2,1,test_data_ccc
     2,2,test_data_ccc
-    2,3,test_data_ddd
-    2,4,test_data_eee
-    3,0,test_data_aaa
-    3,1,test_data_bbb
-    3,2,test_data_ccc
+    2,3,test_data_ccc
+    2,4,test_data_ccc
+    3,0,test_data_ddd
+    3,1,test_data_ddd
+    3,2,test_data_ddd
     3,3,test_data_ddd
-    3,4,test_data_eee
-    4,0,test_data_aaa
+    3,4,test_data_ddd
+    4,0,test_data_eee
+    4,1,test_data_eee
+    4,2,test_data_eee
+
 
 We then use a simple JMeter PUT to load the data into the Customer Column Family.  cassandra-cli shows that each row now has 5 columns
 
@@ -326,5 +329,19 @@ The reults of the GET will be in the Response window of the View Response Tree L
 
 [[/images/cass_get_view.jpg]]
 
+# Get Range Slice
+
+If you want to retrieve more than one column from a row use the Get Range Slice Sampler.  There are a number of ways to specify the range.
+
+* By leaving START COLUMN NAME and END COLUMN NAME blank and just specifying COUNT, you get the first COUNT columns.  To get the entire range just set COUNT to be a large number
+
+* If you can set the START to 2 and  leave END blank you wil get columns 2, 3, 4
+
+* If you set START to 1 and END to 3 you will get columns 1,2,3.  This example is shown in the screenshot.
+
+One gotcha is the Reverse checkbox.  If this is set data will be returned in reverse.  When checked, however, the START column specified must be greater than END or you will get an error
+
+
+[[/images/cass_range.jpg]]
 
 

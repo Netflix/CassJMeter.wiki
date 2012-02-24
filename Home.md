@@ -379,7 +379,7 @@ In some situations we want to read a row from a cluster, modify the value and wr
 
 The first step is to create some User Define Variables.  Select Thread Group -> Add -> Config Element -> User Defined Variables.  We need to define two. The first, do_put, is a flag to indicate if our Get suceeded and we can do the put of the modified data.  The second, cvalue, holds the modified value that we will put in the row.  The screenshot shows these variables.
 
-[[/images/cass_variables]]
+[[/images/cass_variables.jpg]]
 
 The CSV Data Set Config defines a file with **rowid,column_name**.  In this file we place both valid rowids and invalid ones (99 below) that will fail the Get
 
@@ -410,6 +410,6 @@ After this we insert a BeanShell Listener.  Select Thread Group -> Add -> Listen
          Extract the value from Get, modify it and write it to variable cvalue
     Else clear do_put to avoid Put
 
-[[/images/cass_variables.jpg]]
+[[/images/cass_beanshell.jpg]]
 
       

@@ -6,7 +6,7 @@ Apache JMeter may be used to test performance both on static and dynamic resourc
 
 We have developed a Jmeter plugin to apply load to Cassandra.  This plugin acts as a client of Cassandra and can send requests over either Astayanax or Thrift.  The plugin is fully configurable.
 
-Getting started
+# Getting started
 It is best to create your Cassandra Jmeter experiment on a laptop or desktop.  As a 100% Java application Jmeter runs on OS X, Windows and Linux.   Having created the Cassandra Jmeter jar, copy it to directory lib/ext on your laptop.  From the Jmeter home directory run bin/jmeter.  This will bring up the initial screen
 
  
@@ -25,17 +25,19 @@ The fist step in a Cassandra JMeter experiment is selecting the CassandraPropert
 Important note - when changing the values in these fields click the downarrow button on the left and select Edit.  You can then enter the required value.  You cannot enter the value directly.
 
 
-* **cassandraServers** defines the Cassandra server names JMeter will communicate with, these can be IP addresses or fully qualified names.  You need to also include the rpc_port (as defined in cassandra.yaml) on which Cassandra is listening for Thrift clients - in this example 7102.  Format is <server_name>:<port>.  You do not have to list all the servers in the cluster, one is the minimum requirement.  THis list is essentially the co-ordinators that will be used.
+* **cassandraServers** defines the Cassandra server names JMeter will communicate with, these can be IP addresses or fully qualified names.  You need to also include the rpc_port (as defined in cassandra.yaml) on which Cassandra is listening for Thrift clients - in this example 7102.  Format is **server_name:port**.  You do not have to list all the servers in the cluster, one is the minimum requirement.  This list is essentially the Cassandra co-ordinator nodes that will be used.
 
-* **clientType** defines the communication protocol, this can be Astyanax or Thrift.  For Astyanax as in the example below enter com.netflix.jmeter.connections.AstyanaxConnection.  For Thrift use com.netflix.jmeter.connections.thrift.ThriftConnection. 
+* **clientType** defines the communication protocol, this can be Astyanax or Thrift.  For Astyanax as in the example below enter **com.netflix.jmeter.connections.AstyanaxConnection**.  For Thrift use **com.netflix.jmeter.connections.thrift.ThriftConnection**. 
 
 * **clusterName** is the cluster name as defined by field cluster_name in the cassandra.yaml file
 
 * **keyspace** is the keyspace in the cluster to send all requests.  Note this means that each thread group can only send load to a single keyspace.  It can, however, send load to different Column Families within a keyspace.
 
-* **maxConnsPerHost** - for each server listed in the cassandraServers field JMeter will extablish this number of connections.  For example if there are 6 servers in the list and maxConnsPerHost is set to 10 then a maximum of 60 connections will be extablished.  You can test how many have actually been established using netstat -a
+* **maxConnsPerHost** - for each server listed in the cassandraServers field JMeter will establish this number of connections.  For example if there are 6 servers in the list and maxConnsPerHost is set to 10 then a maximum of 60 connections will be established.  You can test how many have actually been established using netstat -a
 
-* **readConsistency / writeConsistency**  This determines what consistency level to use for reads abd writes to the cluster.  If Astyanax is selected in clientType then it must be one of
+* **readConsistency / writeConsistency**  This determines what consistency level to use for reads abd writes to the cluster.  
+
+If Astyanax is selected in clientType then it must be one of
 
     CL_ONE Get confirmation from a single node (fastest)
     CL_TWO Get confirmation from 2 nodes

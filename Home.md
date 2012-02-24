@@ -412,4 +412,15 @@ After this we insert a BeanShell Listener.  Select Thread Group -> Add -> Listen
 
 [[/images/cass_beanshell.jpg]]
 
-      
+Next we insert an If Controller.  Select Thread Group -> Logic Controller -> If Controller.  This contains a very simple test of whether do_put is 1.   
+
+[[/images/cass_if.jpg]]
+
+We then make the Put a child of this Controller.  This is also simple using the same rowid and cname as the get but the modified User Defined cvalue from the BeanShell
+
+
+[[/images/cass_put_rmw.jpg]]
+
+The View Results Tree shows a Cassandra Get followed immediately by a Cassandra Put except in the case of invalid rowids where the Get failed (highlighted in red)  Also looking at the Sampler data for the Put we see the Column Value written is the original data with _modified appended (also highlighted in red)
+
+[[/images/cass_rmw_view.jpg]]

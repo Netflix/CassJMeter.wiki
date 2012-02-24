@@ -57,7 +57,7 @@ If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_Q
 
 Often we want to load specific data into or get a specific row from cluster.  This is achieved using a CSV file.  As usual right click on Thread Group -> Add -> Config Element -> CSV Data Set Config.  
 
-See the screenshot below where first we specify the file to take the data from and the layout of this file.  By default fields are seperated by a comma but this can be <tab>, <space> etc.  Here we are saying each line of the file wiki_example.csv contains a rowid and the value to place in this row.   
+See the screenshot below for an example.  First we specify the filename of the data. Next the layout of this file is specified.  By default fields are seperated by a comma but this can be <tab>, <space> etc.  In the example each line of the file wiki_example.csv contains a rowid and the value to place in this row.   
 
 The file wiki_example.csv must exist in the JMeter home directory.  Its format would be something like
 
@@ -67,19 +67,20 @@ The file wiki_example.csv must exist in the JMeter home directory.  Its format w
     ...
 
 
-Each time the CSV Data Set is encountered in the experiment by a thread s single line will be read and two variables called ${rowid} and ${value} will be loaded.  Each thread gets its own copy of these variables.  
+Each time the CSV Data Set is encountered in the experiment by a thread a single line will be read and two variables, ${rowid} and ${value} will be loaded.  Each thread gets its own copy of these variables.  
 
 
-The sharing mode determines how the file is shared.  Recycle on EOF and Stop thread on EOF determine what to do when the file is exhausted.
+The sharing mode determines how the file is shared between threads.  Recycle on EOF and Stop thread on EOF determine what to do when the file is exhausted.
 
 [[/images/cass_csv.jpg]]
 
-Once the CassandraProperties have been setup and any potential CSV data, we are ready to start reading and writing from/to the Cassandra cluster.  Let's start with PUTs as these are needed to populate the cluster with data.
+Once the CassandraProperties and any potential CSV data have been setup, we are ready to start reading and writing from/to the Cassandra cluster.  Let's start with PUTs as these are needed to populate the cluster with data.
+
+
 # Put
 
-Again right click on Thread Group -> Add -> Sampler -> Cassandra Put
 
-We create a simple schema, with a Keyspace called MemberKeySp and a Column Family Customer
+Using cassandra-cli on one of the cluster nodes we create a simple schema, with a Keyspace called MemberKeySp and a Column Family Customer
 
     create keyspace MemberKeySp
       with placement_strategy = 'NetworkTopologyStrategy'
@@ -105,7 +106,11 @@ We create a simple schema, with a Keyspace called MemberKeySp and a Column Famil
       and row_cache_provider = 'ConcurrentLinkedHashCacheProvider'
       and comment = 'Customer Records';
 
-Looking at the screen shot below the following fields are required for the simple PUT
+To insert a PUT into the experiment right click on Thread Group -> Add -> Sampler -> Cassandra Put
+
+Looking at the screen shot the following fields are required for the simple PUT
+
+[[/images/cass_put.jpg]]
 
 * ColumnFamily specifies which column family to send the request to
 
@@ -119,7 +124,6 @@ Looking at the screen shot below the following fields are required for the simpl
 
 
 
-[[/images/cass_put.jpg]]
 
 # Viewing Results
 

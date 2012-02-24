@@ -344,7 +344,7 @@ If you want to retrieve more than one column from a row use the Get Range Slice 
 
 * If you set START to 1 and END to 3 you will get columns 1,2,3.  This example is shown in the screenshot.
 
-One gotcha is the Reverse checkbox.  If this is set data will be returned in reverse.  When checked, however, the START column specified must be greater than END or you will get an error
+One gotcha is the Reverse checkbox (highlighted in red).  If this is set data will be returned in reverse.  When checked, however, the START column specified must be greater than END or you will get an error
 
 
 [[/images/cass_range.jpg]]
@@ -352,9 +352,9 @@ One gotcha is the Reverse checkbox.  If this is set data will be returned in rev
 
 # Get Composite Column
 
-The last Get option is Composite Column.  This allows you to extract a single column from a row with a Composite Column name.  The format of the Column name is <part1>:<part2>
+The last Get option is Composite Column.  This allows you to extract a single column from a row with a Composite Column name.  The format of the Column name is **part1:part2**
 
-So again looking at out composite column csv file which has fields <rowid><composite column name><value> we can use the first two entries to extract the columns 
+Using our composite column csv file which has fields **rowid,composite column name,value** we can use the first two entries to extract the columns 
 
     0,1:comp111,ef3e0b
     0,2:comp222,1de7c16
@@ -370,3 +370,46 @@ The screenshot for the composite column get is shown below
 
 [[/images/cass_comp_get.jpg]]
 
+As usual ROW KEY and COLUMN NAME can be any JMeter variable or constant
+
+
+# Read Modify Write
+
+In some situations we want to read a row from a cluster, modify the value and write it back to the cluster.  This is achieved with a simple BeanShell Listener and some extra logic.
+
+The first step is to create some User Define Variables.  Select Thread Group -> Add -> Config Element -> User Defined Variables.  We need to define two. The first, do_put, is a flag to indicate if our Get suceeded and we can do the put of the modified data.  The second, cvalue, holds the modified value that we will put in the row.  The screenshot shows these variables.
+
+[[/images/cass_variables]]
+
+The CSV Data Set Config defines a file with **rowid,column_name**.  In this file we place both valid rowids and invalid ones (99 below) that will fail the Get
+
+    1,0
+    1,1
+    1,2
+    1,3
+    1,4
+    2,0
+    2,1
+    2,2
+    2,3
+    2,4
+    99,0
+    99,1
+    99,2
+    99,3
+    99,4
+    4,0
+
+The Cassandra Get is a regular one returning the column specified by the rowid and column name.
+
+After this we insert a BeanShell Listener.  Select Thread Group -> Add -> Listener -> BeanShell Listener.  This contains code to
+
+    Check the status of the Get
+    If OK (status 200) 
+         Set do_put to indicate the Put should be execute
+         Extract the value from Get, modify it and write it to variable cvalue
+    Else clear do_put to avoid Put
+
+[[/images/cass_variables.jpg]]
+
+      

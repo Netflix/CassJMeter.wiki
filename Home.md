@@ -345,3 +345,23 @@ One gotcha is the Reverse checkbox.  If this is set data will be returned in rev
 [[/images/cass_range.jpg]]
 
 
+# GET Composite Column
+
+The last GET option is Composite Column.  This allows you to extract a single column from a row with a Composite Column name.  The format of the Column name is <part1>:<part2>
+
+So again looking at out composite column csv file which has fields <rowid><composite column name><value> we can use the first two entries to extract the columns 
+
+    0,1:comp111,ef3e0b
+    0,2:comp222,1de7c16
+    0,3:comp333,2cdba21
+    0,4:comp444,3bcf82c
+    0,5:comp555,4ac3637
+    1,0:comp666,59b7442
+    1,1:comp777,68ab24d
+    1,2:comp888,779f058
+    1,3:comp999,8692e63
+
+The screenshot for the composite column get is shown below
+
+[[/images/cass_comp_get.jpg]]
+

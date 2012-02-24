@@ -37,11 +37,11 @@ Important note - when changing the values in these fields click the downarrow bu
 
 * **readConsistency / writeConsistency**  This determines what consistency level to use for reads abd writes to the cluster.  If Astyanax is selected in clientType then it must be one of
 
-    CL_ONE Get confirmation from a single node (fastest) 
+    CL_ONE Get confirmation from a single node (fastest)
     CL_TWO Get confirmation from 2 nodes
     CL_THREE Get confirmation from 3 nodes
-    CL_QUORUM Get confirmation from the majority of nodes (don't use in multiregion) 
-    CL_EACH_QUORUM In multiregional get confirmation from quarum in each region 
+    CL_QUORUM Get confirmation from the majority of nodes (don't use in multiregion)
+    CL_EACH_QUORUM In multiregional get confirmation from quarum in each region
     CL_LOCAL_QUORUM In multiregional get confirmation from quarum in current region only
     CL_ALL Get confirmation from all replicas
 
@@ -148,4 +148,86 @@ Again cassandra-cli shows us our data was inserted correctly
     => (column=628, value=746573745f646174615f676767, timestamp=1330036038190001)
     => (column=constant, value=746573745f646174615f676767, timestamp=1330036038190000)
 
+
+# Composite PUT
+
+Often Cassandra tables use composite columns to store data.  Consider the following example where we have a keyspace called MemberKeySp and a Column Family Customer.  The column is a composite column consisting of an Integer:UTF8
+
+    drop keyspace MemberKeySp;
+    create keyspace MemberKeySp
+      with placement_strategy = 'NetworkTopologyStrategy'
+      and strategy_options = { us-east : 3 }
+      and durable_writes = true;
+
+    use MemberKeySp;
+
+
+    create column family Customer
+      with column_type = 'Standard'
+      and comparator = 'CompositeType(org.apache.cassandra.db.marshal.IntegerType,org.apache.cassandra.db.marshal.UTF8Type)'
+      and default_validation_class = 'BytesType'
+      and key_validation_class = 'UTF8Type'
+      and memtable_operations = 1.0
+      and memtable_throughput = 64
+      and rows_cached = 1000.0
+      and row_cache_save_period = 0
+      and keys_cached = 300000.0
+      and key_cache_save_period = 14400
+      and read_repair_chance = 0.0
+      and gc_grace = 864000
+      and min_compaction_threshold = 4
+      and max_compaction_threshold = 32
+      and replicate_on_write = false
+      and row_cache_provider = 'ConcurrentLinkedHashCacheProvider'
+      and comment = 'Customer-specific, ABTest allocations';
+
+
+We create a csv file which contains 3 fields <rowid><composite column name><value> that
+looks like this. 
+
+    0,1:comp111,ef3e0b
+    0,2:comp222,1de7c16
+    0,3:comp333,2cdba21
+    0,4:comp444,3bcf82c
+    0,5:comp555,4ac3637
+    1,0:comp666,59b7442
+    1,1:comp777,68ab24d
+    1,2:comp888,779f058
+    1,3:comp999,8692e63
+    1,4:comp101010,9586c6e
+    1,5:comp111111,a47aa79
+
+In JMeter right click on the Thread Group -> Add -> Sampler -> Cassandra Composite Put.   The screenshot below shows our example.  Note we dont need to specify the format of the composite column as this is derived from the schema
+
+
+[[/images/cass_comp_put.jpg]]
+
+cassandra-cli shows us how these Composite Columns have been loaded
+
+    [default@MemberKeySp] list Customer;
+    Using default limit of 100
+    -------------------
+    RowKey: 3
+    => (column=0:comp181818, value=10d25cc6, timestamp=1330057016537000)
+    => (column=1:comp191919, value=11c19ad1, timestamp=1330057016648000)
+    => (column=2:comp202020, value=12b0d8dc, timestamp=1330057016759000)
+    => (column=3:comp212121, value=13a016e7, timestamp=1330057016872000)
+    => (column=4:comp222222, value=148f54f2, timestamp=1330057016981000)
+    => (column=5:comp232323, value=157e92fd, timestamp=1330057017093000)
+    -------------------
+    RowKey: 0
+    => (column=1:comp111, value=ef3e0b, timestamp=1330057014678000)
+    => (column=2:comp222, value=01de7c16, timestamp=1330057014789000)
+    => (column=3:comp333, value=02cdba21, timestamp=1330057014898000)
+    => (column=4:comp444, value=03bcf82c, timestamp=1330057015004000)
+    => (column=5:comp555, value=04ac3637, timestamp=1330057015118000)
+    -------------------
+    RowKey: 2
+    => (column=0:comp121212, value=0b36e884, timestamp=1330057015883000)
+    => (column=1:comp131313, value=0c26268f, timestamp=1330057015996000)
+    => (column=2:comp141414, value=0d15649a, timestamp=1330057016101000)
+    => (column=3:comp151515, value=0e04a2a5, timestamp=1330057016210000)
+    => (column=4:comp161616, value=0ef3e0b0, timestamp=1330057016318000)
+    => (column=5:comp171717, value=0fe31ebb, timestamp=1330057016429000)
+    -------------------
 

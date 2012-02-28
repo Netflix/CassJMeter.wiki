@@ -125,6 +125,8 @@ Looking at the screen shot the following fields are required for the simple Put
 
 * **Serializers** - each field needs to define the Java serializer to use when communicating with Cassandra.  Selecting the serializer is very important for correct operation.   This can be one of **AsciiSerializer, BooleanSerializer, DateSerializer, BytesSerializer, CharSerializer, StringSerializer, FloatSerializer, UUIDSerializer, IntegerSerializer, DoubleSerializer, ShortSerializer, LongSerializer, BigIntegerSerializer.**
 
+* **Counter** Indicates that this column is a Counter
+
 
 
 
@@ -162,6 +164,74 @@ If there is an error the left hand column will be highlighted in Red.  In this c
 
 [[/images/cass_put_error.jpg]]
 
+The jmx file for this simple Put test is here and the csv file is here
+
+# Counter Put
+
+
+First lets create a new counter column family CustomerCounter in our MemberKeySp Keyspace
+
+      use MemberKeySp;
+     
+      create column family CustomerCounter
+      with column_type = 'Standard'
+      and comparator = 'UTF8Type'
+      and default_validation_class = 'CounterColumnType'
+      and replicate_on_write = true
+      and key_validation_class = 'UTF8Type'
+      and rows_cached = 0.0
+      and row_cache_save_period = 0
+      and keys_cached = 100000.0
+      and key_cache_save_period = 14400
+      and read_repair_chance = 0.0
+      and gc_grace = 864000
+      and min_compaction_threshold = 4
+      and max_compaction_threshold = 32      
+      and row_cache_provider = 'ConcurrentLinkedHashCacheProvider'
+      and comment = 'Customer Counters';
+
+The two things to note for using Counters.   First we set the **default_validation_class** to CounterColumnType and second we must set the **replicate_on_write** to true or the Put will fail.
+
+To Put a Counter value with JMeter we use the CassandraPut Sampler.  As can beed seen from the screenshot below, we check the counter box (circled in red) to indicate this is a counter.  Notice in the value I have put 10 (also circled in red) as I want all the counters to be initialized to this value.  I have used the ${value} from the csv file as the name of the counter in this case.  The Serializer for the counter has to be Long as it requires an i64 value.
+
+[[/images/cass_counter_put]]
+
+We can check the counters have been initialized using the cassandra-cli on the cluster
+
+list CustomerCounter;
+Using default limit of 100
+-------------------
+RowKey: 3
+=> (counter=test_data_ddd, value=10)
+-------------------
+RowKey: 6
+=> (counter=test_data_ggg, value=10)
+-------------------
+RowKey: 5
+=> (counter=test_data_fff, value=10)
+-------------------
+
+
+The jmx file for this simple counter put test is here.
+
+Note the Value in a Cassandra Counter Put is relative.  If the counter does not exist it will be loaded with the Value.  If the counter does exist it will be incremented or decremented by Value.  In the example above on the second pass if we set Value to -5 the result will be 5 in all the counters.
+
+Also note Counters cannot be currently be mixed woth regular columns.  Counters require their own Column Family.
+
+
+[default@MemberKeySp] list CustomerCounter;
+Using default limit of 100
+-------------------
+RowKey: 3
+=> (counter=test_data_ddd, value=5)
+-------------------
+RowKey: 6
+=> (counter=test_data_ggg, value=5)
+-------------------
+RowKey: 5
+=> (counter=test_data_fff, value=5)
+
+
 
 # Batch Put
 
@@ -170,6 +240,9 @@ If we want to put multiple colums in a single row we use the Batch Put Option.  
 This is very similar to Put but you can specify multiple columns for the row.  The format for each column is `<column name>:<value>`
 
 [[/images/cass_batch_put.jpg]]
+
+Note the columns can be Counters as in a regular Put, just check the Counter box (highlighted in red).  Note that due to a limitation in Cassandra all the columns in the row must be counters if doing a Batch Put.
+
 
 View Results Tree now shows us each transaction was a Batch Put and the Sampler result has all the column names and values
 
@@ -192,20 +265,15 @@ Again cassandra-cli shows us our data was inserted correctly
     => (column=constant, value=746573745f646174615f676767, timestamp=1330036038190000)
 
 
+The jmx file for this simple batch put experiment is here
+
 # Composite Put
 
-Often Cassandra keyspaces use composite columns to store data.  Consider the following example where we have a keyspace called MemberKeySp and a Column Family Customer.  The column is a composite column consisting of an Integer:UTF8
-
-    drop keyspace MemberKeySp;
-    create keyspace MemberKeySp
-      with placement_strategy = 'NetworkTopologyStrategy'
-      and strategy_options = { us-east : 3 }
-      and durable_writes = true;
+Often Cassandra keyspaces use composite columns to store data.  Lets create a new Column Family (CustomerComposite) with a Composite Column consisting of an Integer:UTF8
 
     use MemberKeySp;
 
-
-    create column family Customer
+    create column family CustomerComposite
       with column_type = 'Standard'
       and comparator = 'CompositeType(org.apache.cassandra.db.marshal.IntegerType,org.apache.cassandra.db.marshal.UTF8Type)'
       and default_validation_class = 'BytesType'
@@ -242,6 +310,7 @@ looks like this.
 
 In JMeter right click on the Thread Group -> Add -> Sampler -> Cassandra Composite Put.   The screenshot below shows our example.  Note we dont need to specify the format of the composite column as this is derived from the schema
 
+As with all Puts this Composite column can be a Counter by checking the box (highlighted in red on the screenshot).  In this case the Counter will be incremented / decremented by the amount in Value.  The serializer must be a Long for Counters.
 
 [[/images/cass_comp_put.jpg]]
 
@@ -279,9 +348,11 @@ cassandra-cli shows us how these Composite Columns have been loaded
     => (column=5:comp171717, value=0fe31ebb, timestamp=1330057016429000)
     -------------------
 
+The jmx file for this simple composite put experiment is here and the csv file is here
+
 # Get
 
-The simplest form of Get that the JMeter plugin performs just fetches a single column from a row given a rowid and column name.  Looking at the screen shot we need to specify
+The simplest form of Get that the JMeter plugin performs just fetches a single column from a row given a rowid and column name.  From the screenshot we need to specify
 
 [[/images/cass_get_column.jpg]]
 
@@ -307,9 +378,9 @@ As an example lets use the simple schema we created at the start and change the 
     3,1,test_data_ddd
 
 
-We then use a simple JMeter Put to load the data into the Customer Column Family.  cassandra-cli shows that each row now has 5 columns
+We then use a simple JMeter Put to load the data into a new Column Family, CustomerSimple.  cassandra-cli shows that each row now has 5 columns
 
-    [default@MemberKeySp] list Customer;
+    [default@MemberKeySp] list CustomerSimple;
     Using default limit of 100
     -------------------
     RowKey: 3
@@ -327,9 +398,11 @@ We then use a simple JMeter Put to load the data into the Customer Column Family
     => (column=4, value=746573745f646174615f656565, timestamp=1330065403369000)
     ...
 
-In our screenshot example we use the simple Get to extract just column 2 from the first 25 rows.  The reults of the Get will be in the Response window of the View Response Tree Listener in this case the single column value
+In our screenshot example we use the simple Get to extract random columns from the first 25 rows.  The reults of the Get will be in the Response window of the View Response Tree Listener in this case the single column value
 
 [[/images/cass_get_view.jpg]]
+
+The jmx file for this simple Get example is here the csv file is here
 
 # Get Range Slice
 
@@ -346,6 +419,7 @@ One gotcha is the Reverse checkbox (highlighted in red).  If this is set data wi
 
 [[/images/cass_range.jpg]]
 
+The jmx for this simple Range Get experiment is here
 
 # Get Composite Column
 
@@ -369,6 +443,7 @@ The screenshot for the Composite Column Get is shown below
 
 As usual ROW KEY and COLUMN NAME can be any JMeter variable or constant
 
+The jmx file for the composite get experiment is here
 
 # Read Modify Write
 
@@ -423,3 +498,21 @@ The View Results Tree shows a Cassandra Get followed immediately by a Cassandra 
 [[/images/cass_rmw_view.jpg]]
 
 This technique can be used in many scenarios, moving data from one CF to another or purging unwanted data for example.
+
+The jmx file for the read modify write experiment is here
+
+
+
+# Delete
+
+The last Cassandra Sampler is Delete.  Right click Thread Group -> Add -> Sampler -> CassandraDelete.  This sampler lets you delete a single column given the rowid and column name.  As always these can be any Jmeter or Random variable.  The screenshot is below.
+
+[[/images/cass_delete.jpg]]
+
+In the View Results Tree the Sampler result shows the Column that was deleted (righlighted in red in the screenshot below)
+
+[[/images/cass_delete_view]]
+
+The jmx file for the delete experiment is here
+
+

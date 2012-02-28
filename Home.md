@@ -192,44 +192,45 @@ First lets create a new counter column family CustomerCounter in our MemberKeySp
 
 Two modifications are needed for Counters.   First we set the **default_validation_class** to CounterColumnType and second we must set the **replicate_on_write** to true or the Put will fail.
 
-To Put a Counter value with JMeter we use the CassandraPut Sampler.  As can beed seen from the screenshot below, we check the counter box (circled in red) to indicate this is a counter.  Notice in the value I have put 10 (also circled in red) as I want all the counters to be initialized to this value.  I have used the ${value} from the csv file as the name of the counter in this case.  The Serializer for the counter has to be Long as it requires an i64 value.
+To Put a Counter value with JMeter we use the CassandraPut Sampler.  As can be seen from the screenshot below, we check the Counter box (circled in red) to indicate this is a counter.  have put 10 in the Value field (also circled in red) as I want all the counters to be initialized to this value.  I have used the ${value} from the csv file as the name of the counter in this case.  The Serializer for the counter has to be Long as it requires an i64 value.
 
 [[/images/cass_counter_put.jpg]]
 
 We can check the counters have been initialized using the cassandra-cli on the cluster
 
-list CustomerCounter;
-Using default limit of 100
--------------------
-RowKey: 3
-=> (counter=test_data_ddd, value=10)
--------------------
-RowKey: 6
-=> (counter=test_data_ggg, value=10)
--------------------
-RowKey: 5
-=> (counter=test_data_fff, value=10)
--------------------
+     list CustomerCounter;
+     Using default limit of 100
+     -------------------
+     RowKey: 3
+     => (counter=test_data_ddd, value=10)
+     -------------------
+     RowKey: 6
+     => (counter=test_data_ggg, value=10)
+     -------------------
+     RowKey: 5
+     => (counter=test_data_fff, value=10)
+     -------------------
 
 
-The jmx file for this simple counter put test is here.
 
-Note the Value in a Cassandra Counter Put is relative.  If the counter does not exist it will be loaded with the Value.  If the counter does exist it will be incremented or decremented by Value.  In the example above on the second pass if we set Value to -5 the result will be 5 in all the counters.
+Note the Value in a Cassandra Counter Put is relative.  If the counter does not exist it will be loaded with the Value.  If the counter does exist it will be incremented or decremented by Value.  In the example above on the second pass if we set Value to -5 the result will be 5 in all the counters as indicated bu cassandra-cli
+
+     [default@MemberKeySp] list CustomerCounter;
+     Using default limit of 100
+     -------------------
+     RowKey: 3
+     => (counter=test_data_ddd, value=5)
+     -------------------
+     RowKey: 6
+     => (counter=test_data_ggg, value=5)
+     -------------------
+     RowKey: 5
+     => (counter=test_data_fff, value=5)
+
 
 Also note Counters cannot be currently be mixed woth regular columns.  Counters require their own Column Family.
 
-
-[default@MemberKeySp] list CustomerCounter;
-Using default limit of 100
--------------------
-RowKey: 3
-=> (counter=test_data_ddd, value=5)
--------------------
-RowKey: 6
-=> (counter=test_data_ggg, value=5)
--------------------
-RowKey: 5
-=> (counter=test_data_fff, value=5)
+The jmx file for the counter put experiment is here.
 
 
 

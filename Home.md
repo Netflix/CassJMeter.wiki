@@ -190,11 +190,11 @@ First lets create a new counter column family CustomerCounter in our MemberKeySp
       and row_cache_provider = 'ConcurrentLinkedHashCacheProvider'
       and comment = 'Customer Counters';
 
-The two things to note for using Counters.   First we set the **default_validation_class** to CounterColumnType and second we must set the **replicate_on_write** to true or the Put will fail.
+Two modifications are needed for Counters.   First we set the **default_validation_class** to CounterColumnType and second we must set the **replicate_on_write** to true or the Put will fail.
 
 To Put a Counter value with JMeter we use the CassandraPut Sampler.  As can beed seen from the screenshot below, we check the counter box (circled in red) to indicate this is a counter.  Notice in the value I have put 10 (also circled in red) as I want all the counters to be initialized to this value.  I have used the ${value} from the csv file as the name of the counter in this case.  The Serializer for the counter has to be Long as it requires an i64 value.
 
-[[/images/cass_counter_put]]
+[[/images/cass_counter_put.jpg]]
 
 We can check the counters have been initialized using the cassandra-cli on the cluster
 
@@ -511,7 +511,7 @@ The last Cassandra Sampler is Delete.  Right click Thread Group -> Add -> Sample
 
 In the View Results Tree the Sampler result shows the Column that was deleted (righlighted in red in the screenshot below)
 
-[[/images/cass_delete_view]]
+[[/images/cass_delete_view.jpg]]
 
 The jmx file for the delete experiment is here
 

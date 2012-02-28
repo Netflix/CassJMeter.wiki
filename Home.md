@@ -8,6 +8,7 @@ We have developed a Jmeter plugin to apply load to Cassandra.  This plugin acts 
 
 * [[ Getting Started | getting_started ]]
 * [[ Puts | puts ]]
+* [[ Gets | gets ]]
 
 # Getting started
 It is best to create your Cassandra Jmeter experiment on a laptop or desktop.  As a 100% Java application Jmeter runs on OS X, Windows and Linux.   Having created the Cassandra Jmeter jar, copy it to directory lib/ext on your laptop.  From the Jmeter home directory run bin/jmeter.  This will bring up the initial screen

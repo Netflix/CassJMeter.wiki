@@ -46,16 +46,8 @@ Looking at the screen shot the following fields are required for the simple Put
 
 * **Counter** Indicates that this column is a Counter
 
-
-
-
-# Viewing Results
-
-The best way to determine if your Cassandra Put has succeeded is to add a View Results Tree listener.   As always right click Thread Group -> Add -> Listener -> View Results Tree
-
 The View Results tree shows if each transaction suceeded, displayed in Green, or had an Error, displayed in Red.  The result of running our Cassandra Put for a csv file with 25 entries is shown below.   On the left I have highlighted the success and in the sampler result I have highlighted the Row key used for the mutation, its column name and value.  Also highlighted is the latency in miliseconds for the transaction.
 
-The results can also be dumped to a file for post processing if necessary
 
 [[/images/cass_put_view.jpg]]
 

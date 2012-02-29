@@ -52,5 +52,5 @@ The View Results Tree shows a Cassandra Get followed immediately by a Cassandra 
 
 This technique can be used in many scenarios, moving data from one CF to another or purging unwanted data for example.
 
-The jmx file for the read modify write experiment is here
+The jmx file for the read modify write experiment is [[here|wiki_read_modify_write]]
 

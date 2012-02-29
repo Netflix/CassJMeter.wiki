@@ -75,7 +75,7 @@ If there is an error the left hand column will be highlighted in Red.  In this c
 
 [[/images/cass_put_error.jpg]]
 
-The jmx file for this simple Put test is [[here|/jmxs/wiki_put_test]] and the csv file is here
+The jmx file for this simple Put test is [[here | wiki_put_test]] and the csv file is here
 
 # Counter Put
 

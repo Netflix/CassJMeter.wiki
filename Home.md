@@ -13,4 +13,5 @@ We have divided the wiki into a number of sections for easy reference.
 * [[ Gets | gets ]]
 * [[ Read Modify Write | rmw ]]
 * [[ Delete | delete ]]
+* [[ xml | wiki_put_test ]]
 

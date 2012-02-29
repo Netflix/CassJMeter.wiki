@@ -1,6 +1,6 @@
 # Get
 
-The simplest form of Get that the JMeter plugin performs just fetches a single column from a row given a rowid and column name.  From the screenshot we need to specify
+The simplest Cassandra Get fetches a single column from a row given a rowid and column name.  As the screenshot shows we need to specify
 
 [[/images/cass_get_column.jpg]]
 

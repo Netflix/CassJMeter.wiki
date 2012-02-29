@@ -62,7 +62,7 @@ If you want to retrieve more than one column from a row use the Get Range Slice 
 
 * If you set START to 1 and END to 3 you will get columns 1,2,3.  This example is shown in the screenshot.
 
-One gotcha is the Reverse checkbox (highlighted in red).  If this is set data will be returned in reverse.  When checked, however, the START column specified must be greater than END or you will get an error
+One gotcha is the Reverse checkbox (highlighted in red).  If this is set then data will be returned in reverse.  When checked, however, the START column specified must be greater than END or you will get an error
 
 
 [[/images/cass_range.jpg]]

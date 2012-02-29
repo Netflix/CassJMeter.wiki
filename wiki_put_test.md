@@ -1,4 +1,4 @@
-<markdown>
+``` xml
     <?xml version="1.0" encoding="UTF-8"?>
     <jmeterTestPlan version="1.2" properties="2.2">
       <hashTree>
@@ -96,4 +96,4 @@
         </hashTree>
       </hashTree>
     </jmeterTestPlan>
-</markdown>
+```

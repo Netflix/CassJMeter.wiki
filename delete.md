@@ -9,6 +9,6 @@ In the View Results Tree the Sampler result shows the Column that was deleted (r
 
 [[/images/cass_delete_view.jpg]]
 
-The jmx file for the delete experiment is here
+The jmx file for the delete experiment is [[here | wiki_delete]]
 
 

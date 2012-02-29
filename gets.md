@@ -50,7 +50,7 @@ In our screenshot example we use the simple Get to extract random columns from t
 
 [[/images/cass_get_view.jpg]]
 
-The jmx file for this simple Get example is here the csv file is here
+The jmx file for this simple Get example is [[here|wiki_simple_get]] the csv file is [[here|wiki_example]]
 
 # Get Range Slice
 
@@ -67,7 +67,7 @@ One gotcha is the Reverse checkbox (highlighted in red).  If this is set data wi
 
 [[/images/cass_range.jpg]]
 
-The jmx for this simple Range Get experiment is here
+The jmx for this simple Range Get experiment is [[here|wiki_range_get]]
 
 # Get Composite Column
 
@@ -91,5 +91,5 @@ The screenshot for the Composite Column Get is shown below
 
 As usual ROW KEY and COLUMN NAME can be any JMeter variable or constant
 
-The jmx file for the composite get experiment is here
+The jmx file for the composite get experiment is [[here|wiki_comp_get]]
 

@@ -6,7 +6,7 @@ Apache JMeter may be used to test performance both on static and dynamic resourc
 
 We have developed a Jmeter plugin to apply load to Cassandra.  This plugin acts as a client of Cassandra and can send requests over either Astayanax or Thrift.  The plugin is fully configurable.
 
-We have divided the wiki into a number of sections for easy reference.
+The rest of this wiki is number of sections for easy reference.  Head to Getting Started for initial JMeter setup
 
 * [[ Getting Started | getting_started ]]
 * [[ Puts | puts ]]

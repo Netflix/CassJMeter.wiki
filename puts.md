@@ -141,7 +141,7 @@ Note the Value in a Cassandra Counter Put is relative.  If the counter does not 
 
 Also note Counters cannot be currently be mixed woth regular columns.  Counters require their own Column Family.
 
-The jmx file for the counter put experiment is here.
+The jmx file for the counter put experiment is [[here | wiki_put_counter_test]].
 
 
 
@@ -177,7 +177,7 @@ Again cassandra-cli shows us our data was inserted correctly
     => (column=constant, value=746573745f646174615f676767, timestamp=1330036038190000)
 
 
-The jmx file for this simple batch put experiment is here
+The jmx file for this simple batch put experiment is [[ hwrw | wiki_batch_put]]
 
 # Composite Put
 
@@ -260,5 +260,5 @@ cassandra-cli shows us how these Composite Columns have been loaded
     => (column=5:comp171717, value=0fe31ebb, timestamp=1330057016429000)
     -------------------
 
-The jmx file for this simple composite put experiment is here and the csv file is here
+The jmx file for this simple composite put experiment is [[here|wiki_comp_put]] and the csv file is [[here|wiki_composite_example]]
 

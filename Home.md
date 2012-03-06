@@ -8,7 +8,7 @@ We have developed a Jmeter plugin to apply load to Cassandra.  This plugin acts 
 
 The rest of this wiki is number of sections for easy reference.  Head to Getting Started for initial JMeter setup
 
-* [[Installation-Instruction| installation instruction ]]
+* [[Installation Instruction| installation instruction ]]
 * [[ Getting Started | getting_started ]]
 * [[ Puts | puts ]]
 * [[ Gets | gets ]]

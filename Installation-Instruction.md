@@ -1,5 +1,5 @@
 Installation of JMeter plugin is simple, the plugin is build separate from the actual JMeter code.
-
+# ** Building JMeter Plugin**
 `git clone http://github.com/Netflix/CassJMeter.git ~/CassJMeter`
 
 `cd ~/CassJMeter`

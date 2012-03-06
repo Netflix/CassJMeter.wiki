@@ -19,4 +19,7 @@ Untar /unzip to a ~/jmeter
 
 `cp -Rf ~/CassJMeter /target/dependency/* lib/`
 
+You are all set, You can start the JMeter UI by running 
+`cd ~/jmeter; bin/jmeter`
+
 You might also be interested in http://code.google.com/p/jmeter-plugins/ for data aggregations.

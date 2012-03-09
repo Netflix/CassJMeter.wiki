@@ -10,7 +10,7 @@ The rest of this wiki is number of sections for easy reference.  Head to Getting
 
 * [[Installation Instruction| installation instruction ]]
 * [[ Getting Started | getting_started ]]
-* [[ Puts | puts ]]
-* [[ Gets | gets ]]
+* [[ Writes | puts ]]
+* [[ Read | gets ]]
 * [[ Read Modify Write | rmw ]]
 * [[ Delete | delete ]]

@@ -11,6 +11,6 @@ The rest of this wiki is number of sections for easy reference.  Head to Getting
 * [[Installation Instruction| installation instruction ]]
 * [[ Getting Started | getting_started ]]
 * [[ Writes | puts ]]
-* [[ Read | gets ]]
+* [[ Reads | gets ]]
 * [[ Read Modify Write | rmw ]]
 * [[ Delete | delete ]]

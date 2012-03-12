@@ -48,14 +48,16 @@ If Astyanax is selected then Consistencies  must be one of
 If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_QUORUM, LOCAL_QUORUM, ALL
 
 
-The Cassandra schema for the Keyspace must be available before running a JMeter test.  This can be achieved using the cassandra-cli tool e.g.
+The Cassandra schema for the Keyspace can be created using the cassandra-cli tool e.g.
 
    create keyspace Membership
      with placement_strategy = 'NetworkTopologyStrategy'
      and strategy_options = {us-east : 3}
      and durable_writes = true;
 
-After this the schema for the Column Family can be created either through cassandra-cli or Jmeter itself.  For JMeter select Thread Group -> Config Element -> Schema Properties.  Note SchemaProperties must be after CassandraProperties.  The screen shot of SchemaProperties is below:
+Alternatively the keyspace can be created as a side effect of a SchemaProperties Config element which creates a Column Family.   The plugin will create the keyspace if it doesnt exist or use an already existing one.  
+
+Select Thread Group -> Config Element -> Schema Properties.  Note SchemaProperties must be after CassandraProperties.  The screen shot of SchemaProperties is below:
 
 [[/images/cass_schema.jpg]]
 
@@ -77,7 +79,7 @@ The following options are available for the schema creation:
 
 * **rows_cached** Maximum number of rows whose entire contents we cache in memory. Either a double between 0 and 1 denoting what fraction should be cached. Or an absolute number of rows to cache
 
-* **strategy_options** 
+* **strategy_options** Optional additional options for placement_strategy.  Options have the form {key:value}
 
 * **validator**   Validator to use for values for this column.  Options are the same as comparator_type
 

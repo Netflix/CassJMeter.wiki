@@ -112,6 +112,8 @@ casstat -h for command line options
 
 An explanation of each option is as follows
 
+-k <keyspace>:  This parameter is required and specifies the Keyspace you wish to monitor.  casstat will exit if -k is not set
+
 -i <interval> :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
 
 -e:   Prepends each line of output with the current epoch value.  This is useful in correlating data from multiple nodes together avoiding all the conversion of dates
@@ -123,68 +125,51 @@ An explanation of each option is as follows
 -t:   Prepends a timestamp to each line of output.  This is more human readable but harder to post-process
 
     Time        Rds/s RdLat Wrts/s WrtLat %user %system %idle %iowait %steal md0r/s w/s rMB/s wMB/s NetRxKb NetTxKb
-    23:51:08      0  0.000 0  0.000  0.78 0.03 99.20 0.00 0.00 0.00 0.90 0.00 0.00 129 23
+    23:51:08      0   0.000     0  0.000  0.78     0.03 99.20  0.00    0.00   0.00 0.90 0.00  0.00     129     23
 
 -l <log_name>:  casstat scrapes the cassandra logs for interesting events.  For instance when a compaction completes you get the output below.  The -l option lets you redirect this output to a different file and reduces the clutter in the casstat output
 
        23:20:44,945 <Compaction Completed>
 
--k <keyspace>:  This parameter is required and specifies the Keyspace you wish to monitor.  
-                Behavior is undefined if -k is not supplied
 
--c <Column Family> :  Specifies the Column family to monitor.   If none is specified then 
-                      x`stats for the whole Keyspace will be displayed
+-c <Column Family> :  Specifies the Column family to monitor.   If none is specified then stats for the whole Keyspace will be displayed
 
--x:   By default casstat will dump a banner in the output every 10 samples (see example 
-      below).  This option supresses this output
+-x:   By default casstat will dump a banner in the output every 10 samples (see example below).  This option supresses this output
 
-Epoch       Rds/s   RdLat   Wrts/s  WrtLat  %user   %system %idle   %iowait %steal  md0r/s  w/s rMB/s   wMB/s   NetRxKb NetTxKb
+    Epoch       Rds/s   RdLat   Wrts/s  WrtLat  %user   %system %idle   %iowait %steal  md0r/s  w/s rMB/s   wMB/s   NetRxKb NetTxKb
 
--n <number> :  By default casstat runs for ever, this parameter limits the number of 
-               samples emmited and then casstat will terminate
+-n <number> :  By default casstat runs for ever, this parameter limits the number of samples emmited and then casstat will terminate
 
--r :   This parameter adds a column indicating the number of times a thread entered the 
-       Read Repair stage.  This value can be useful if the read-repair-chance parameter 
-       is non zero for the column family and you need an indication of the number of rows 
-       that need repair (for instance after a node restore).
+-r :   This parameter adds a column indicating the number of times a thread entered the Read Repair stage.  This value can be useful if the read-repair-chance parameter is non zero for the column family and you need an indication of the number of rows that need repair (for instance after a node restore).
 
-....    NetRxKb NetTxKb RdRep
-....      333     19      0
-....      45     269      0
+    ....    NetRxKb NetTxKb RdRep
+    ....      333     19      0
+    ....      45     269      0
 
--p:  This parameter dumps statistics about the current executing and pending compactions.  
-     The first field is always* Pen* - the number pending.  After that is a variable number 
-     of fields depending on the number of active compactions.  Compaction types can be 
-     one of 
+-p:  This parameter dumps statistics about the current executing and pending compactions.  The first field is always* Pen* - the number pending.  After that is a variable number of fields depending on the number of active compactions.  Compaction types can be one of 
 
-Min - Minor
-Maj - Major
-Val - Validation
+    Min - Minor
+    Maj - Major
+    Val - Validation
 
-In the example below there are two active minor compactions and one finishes 
-after 10 seconds
+In the example below there are two active minor compactions and one finishes after 10 seconds
 
- .... Pen/4 Min/58%  Min/99%
- .... Pen/2 Min/59%
- .... Pen/2 Min/62%
+     .... Pen/4 Min/58%  Min/99%
+     .... Pen/2 Min/59%
+     .... Pen/2 Min/62%
 
--s: This parameter dumps the 99th and 95th response times for both reads and writes in 
-    the last sample period.  If there were no transactions these numbers will be 0.00
+-s: This parameter dumps the 99th and 95th response times for both reads and writes in the last sample period.  If there were no transactions these numbers will be 0.00
 
-Percentiles     Read            Write                   Compacts
+    Percentiles     Read            Write                   Compacts
+    
+    99th  0.642 ms 95th  0.446 ms 99th 0.00 ms 95th 0.00 ms Pen/0
+    99th  0.642 ms 95th  0.446 ms 99th 0.00 ms 95th 0.00 ms Pen/0
+    99th  0.535 ms 95th  0.446 ms 99th 0.00 ms 95th 0.00 ms Pen/0
 
-99th  0.642 ms 95th  0.446 ms 99th 0.00 ms 95th 0.00 ms Pen/0
-99th  0.642 ms 95th  0.446 ms 99th 0.00 ms 95th 0.00 ms Pen/0
-
-99th  0.535 ms 95th  0.446 ms 99th 0.00 ms 95th 0.00 ms Pen/0
-
- -j:  This option dumps information on the Key Cache hit rate and the number of times 
-      threads were in the Read Stage or waiting to do so
+ -j:  This option dumps information on the Key Cache hit rate and the number of times threads were in the Read Stage or waiting to do so
 
 -d: Location of log for scraping.  This must be specified or the logs will not be used
 
--o: Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk 
-    such as sdb
+-o: Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk such as sdb
 
--f: Network interface to dump stats for
-
+-f: Network interface to dump stats for 

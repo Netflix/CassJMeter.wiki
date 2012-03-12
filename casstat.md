@@ -1,12 +1,14 @@
 
 By Denis Sheahan, Netflix Inc.
 
-*Introduction*
+Introduction
+------------
 Casstat is a command line tool that monitors various aspects of Cassandra performance.  It is runs on the Cassandra node itself and is modeled on the classic Unix tools like vmstat and mpstat.  It is designed to be always on, running in the background redirecting it's output to a file.  It has the ability to tag each line of output with an Epoch or timestamp so the data can be correlated with an event
 
 Note casstat was designed to run on EC2 instances in the cloud
 
-*Design*
+Design
+------
 Casstat is a bash script that calls other tools at regular intervals, compares the data 
 with its previous sample and normalizes it on a per second basis.  The tools it uses are
 

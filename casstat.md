@@ -114,11 +114,13 @@ An explanation of each option is as follows
 
 -k `<keyspace>`:  This parameter is required and specifies the Keyspace you wish to monitor.  casstat will exit if -k is not set
 
+-c `<Column Family>` :  Specifies the Column family to monitor.   If none is specified then stats for the whole Keyspace will be displayed
+
 -d `<file location>`:  Location of log for scraping.  This must be specified or the logs will not be used
 
 -o `<disk name>`:  Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk such as sdb
 
--f `<interface name>`:  Network interface to dump stats for 
+-f `<interface name>`:  Network interface to dump stats.  For example eth0
 
 -i `<interval>` :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
 
@@ -137,8 +139,6 @@ An explanation of each option is as follows
 
        23:20:44,945 <Compaction Completed>
 
-
--c `<Column Family>` :  Specifies the Column family to monitor.   If none is specified then stats for the whole Keyspace will be displayed
 
 -x:   By default casstat will dump a banner in the output every 10 samples (see example below).  This option supresses this output
 

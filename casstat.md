@@ -31,45 +31,39 @@ casstat assumes these tools are in the PATH
 
 Sections of casstat output
 --------------------------
-casstat has a number of default sections that are always emmited - 
-see the options section for on turning out optional extra stats.  
+casstat has a number of default sections that are always emmited - see the options section for on turning out optional extra stats.  
 
-The first section is Reads and Writes per second on this node and the average latency 
-in milliseconds of these transactions.  Note this is average since cluster boot time.  
-It also provides 99th and 95th percentiles as well, see below.  In this example there are 
-only reads occurring on this node with an average latency of 0.1 - 0.2ms
+The first section is Reads and Writes per second on this node and the average latency in milliseconds of these transactions.  Note this is average since cluster boot time.  It also provides 99th and 95th percentiles as well, see below.  In this example there are only reads occurring on this node with an average latency of 0.1 - 0.2ms
 
-Epoch      Rds/s   RdLat   Wrts/s  WrtLat
-1320279185 553     0.219    0      0.000
-1320279197 203     0.219    0      0.000
-1320279208 244     0.177    0      0.000
-1320279220 330     0.101    0      0.000
-1320279232 567     0.196    0      0.000
-1320279243 882     0.215    0      0.000
-1320279255 666     0.183    0      0.000
+   Epoch      Rds/s   RdLat   Wrts/s  WrtLat
+   1320279185 553     0.219    0      0.000
+   1320279197 203     0.219    0      0.000
+   1320279208 244     0.177    0      0.000
+   1320279220 330     0.101    0      0.000
+   1320279232 567     0.196    0      0.000
+   1320279243 882     0.215    0      0.000
+   1320279255 666     0.183    0      0.000
 
-The second section is the breakdown of cpu time spent.  There is percent user, system,idle, 
-iowait and steal
+The second section is the breakdown of cpu time spent.  There is percent user, system,idle, iowait and steal
 
-%user   %system %idle   %iowait %steal
- 0.93     0.36  98.56    0.00    0.15
- 1.16     0.34  98.35    0.00    0.15
- 0.84     0.39  98.59    0.00    0.19   
- 1.69     0.55  97.57    0.00    0.19
- 1.52     0.46  97.84    0.01    0.16
- 1.19     0.44  98.21    0.00    0.16
+   %user   %system %idle   %iowait %steal
+    0.93     0.36  98.56    0.00    0.15
+    1.16     0.34  98.35    0.00    0.15
+    0.84     0.39  98.59    0.00    0.19   
+    1.69     0.55  97.57    0.00    0.19
+    1.52     0.46  97.84    0.01    0.16
+    1.19     0.44  98.21    0.00    0.16
+   
+The third section is the disk statistics on this node.  The disk to dump is specified with the -o parameter, this can be a stripe such as md0 or individual disks, only 1 is dumped
 
-The third section is the disk statistics on this node.  The disk to dump is specified with the
--o parameter, this can be a stripe such as md0 or individual disks, only 1 is dumped
-
-md0r/s  w/s     rMB/s   wMB/s
- 0.00   0.40    0.00    0.00
- 0.00   0.50    0.00    0.00
- 0.00   0.00    0.00    0.00
- 0.00   0.10    0.00    0.00
- 0.00   0.30    0.00    0.00
- 0.00   0.80    0.00    0.00
- 0.00   0.30    0.00    0.00
+   md0r/s  w/s     rMB/s   wMB/s
+    0.00   0.40    0.00    0.00
+    0.00   0.50    0.00    0.00
+    0.00   0.00    0.00    0.00
+    0.00   0.10    0.00    0.00
+    0.00   0.30    0.00    0.00
+    0.00   0.80    0.00    0.00
+    0.00   0.30    0.00    0.00
 
 The final default section is Network Bandwidth in Kilo-bits per second
 

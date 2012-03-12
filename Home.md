@@ -14,3 +14,4 @@ The rest of this wiki is number of sections for easy reference.  Head to Getting
 * [[ Reads | gets ]]
 * [[ Read Modify Write | rmw ]]
 * [[ Delete | delete ]]
+* [[ casstat | casstat ]]

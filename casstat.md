@@ -183,6 +183,6 @@ Simplest form, just give Cassandra read and write stats and system utilization. 
     /tmp/casstat -k Membership
 
 
-Add an epoch to each line, monitor CF Customer in Keyspace Membership.  Calculate teh 95th and 99th response times and dump the number of compactions.   Display a sample every 5 seconds but supress the banner every 10 samples.  The Cassandra log is also specified as is the disk to monitor and the network interface
+Add an epoch to each line, monitor CF Customer in Keyspace Membership.  Calculate the 95th and 99th response times and dump the number of compactions.   Display a sample every 5 seconds but supress the banner every 10 samples.  The Cassandra log is also specified as is the disk to monitor and the network interface
 
     /tmp/casstat -i 5 -e -k Membership -c Customer -x -p -s -d /mnt/cass/logs/system.log  -o md0 -f eth0 

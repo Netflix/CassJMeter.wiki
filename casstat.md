@@ -29,6 +29,16 @@ with its previous sample and normalizes it on a per second basis.  The tools it 
 
 casstat assumes these tools are in the PATH
 
+Deployment
+----------
+
+Casstat is simple to deploy.  Copy the script to the node of interest, and ensure the cassandra nodetool binary is in the path.  We usually create a small script - shown below - which redirects the output to a named file in /tmp
+
+    #!/bin/bash
+    export PATH=/<path to cassandra>/bin:$PATH
+    /tmp/casstat -e -k Membership -c Customer -x -p -s -d <path to cassandra log>/system.log  -o md0 -f eth0 > /tmp/`hostname`.casstat &
+
+
 Sections of casstat output
 --------------------------
 casstat has a number of default sections that are always emmited - see the options section for on turning out optional extra stats.  
@@ -46,56 +56,59 @@ The first section is Reads and Writes per second on this node and the average la
 
 The second section is the breakdown of cpu time spent.  There is percent user, system,idle, iowait and steal
 
-   %user   %system %idle   %iowait %steal
-    0.93     0.36  98.56    0.00    0.15
-    1.16     0.34  98.35    0.00    0.15
-    0.84     0.39  98.59    0.00    0.19   
-    1.69     0.55  97.57    0.00    0.19
-    1.52     0.46  97.84    0.01    0.16
-    1.19     0.44  98.21    0.00    0.16
+    %user   %system %idle   %iowait %steal
+     0.93     0.36  98.56    0.00    0.15
+     1.16     0.34  98.35    0.00    0.15
+     0.84     0.39  98.59    0.00    0.19   
+     1.69     0.55  97.57    0.00    0.19
+     1.52     0.46  97.84    0.01    0.16
+     1.19     0.44  98.21    0.00    0.16
    
 The third section is the disk statistics on this node.  The disk to dump is specified with the -o parameter, this can be a stripe such as md0 or individual disks, only 1 is dumped
 
-   md0r/s  w/s     rMB/s   wMB/s
-    0.00   0.40    0.00    0.00
-    0.00   0.50    0.00    0.00
-    0.00   0.00    0.00    0.00
-    0.00   0.10    0.00    0.00
-    0.00   0.30    0.00    0.00
-    0.00   0.80    0.00    0.00
-    0.00   0.30    0.00    0.00
+    md0r/s  w/s     rMB/s   wMB/s
+     0.00   0.40    0.00    0.00
+     0.00   0.50    0.00    0.00
+     0.00   0.00    0.00    0.00
+     0.00   0.10    0.00    0.00
+     0.00   0.30    0.00    0.00
+     0.00   0.80    0.00    0.00
+     0.00   0.30    0.00    0.00
 
 The final default section is Network Bandwidth in Kilo-bits per second
 
-NetRxKb NetTxKb
-23866   51476
-23058   36835
-19896   35025
+    NetRxKb NetTxKb
+    23866   51476
+    23058   36835
+    19896   35025
+
 
 Options
 -------
+
+
 casstat -h for command line options
 
-casstat -h
-usage: /tmp/casstat options
- 
-OPTIONS:
-   -e             Include Epoch per line
-   -t             Include Timestamp per line
-   -d <file location> Location of log for scraping
-   -l <filename>  Dump log events to a seperate file
-   -i <interval>  Set interval, default 10
-   -k <keyspace>  Keyspace to monitor
-   -c <column family>  Column Family to monitor
-   -o <disk name> Stripe or disk to monitor
-   -f <network name> Network interface to monitor
-   -x             Dont dump headers
-   -r             Read Repair stats
-   -p             Compaction stats
-   -s             Response time percentiles - must specify CF
-   -j             Keycache and Read stage stats
-   -n <count>     Number of samples to take
-
+    casstat -h
+    usage: /tmp/casstat options
+     
+    OPTIONS:
+       -e             Include Epoch per line
+       -t             Include Timestamp per line
+       -d <file location> Location of log for scraping
+       -l <filename>  Dump log events to a seperate file
+       -i <interval>  Set interval, default 10
+       -k <keyspace>  Keyspace to monitor
+       -c <column family>  Column Family to monitor
+       -o <disk name> Stripe or disk to monitor
+       -f <network name> Network interface to monitor
+       -x             Dont dump headers
+       -r             Read Repair stats
+       -p             Compaction stats
+       -s             Response time percentiles - must specify CF
+       -j             Keycache and Read stage stats
+       -n <count>     Number of samples to take
+    
 
 An explanation of each option is as follows
 

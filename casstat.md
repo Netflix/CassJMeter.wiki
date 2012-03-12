@@ -35,14 +35,14 @@ casstat has a number of default sections that are always emmited - see the optio
 
 The first section is Reads and Writes per second on this node and the average latency in milliseconds of these transactions.  Note this is average since cluster boot time.  It also provides 99th and 95th percentiles as well, see below.  In this example there are only reads occurring on this node with an average latency of 0.1 - 0.2ms
 
-   Epoch      Rds/s   RdLat   Wrts/s  WrtLat
-   1320279185 553     0.219    0      0.000
-   1320279197 203     0.219    0      0.000
-   1320279208 244     0.177    0      0.000
-   1320279220 330     0.101    0      0.000
-   1320279232 567     0.196    0      0.000
-   1320279243 882     0.215    0      0.000
-   1320279255 666     0.183    0      0.000
+    Epoch      Rds/s   RdLat   Wrts/s  WrtLat
+    1320279185 553     0.219    0      0.000
+    1320279197 203     0.219    0      0.000
+    1320279208 244     0.177    0      0.000
+    1320279220 330     0.101    0      0.000
+    1320279232 567     0.196    0      0.000
+    1320279243 882     0.215    0      0.000
+    1320279255 666     0.183    0      0.000
 
 The second section is the breakdown of cpu time spent.  There is percent user, system,idle, iowait and steal
 

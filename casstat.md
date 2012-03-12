@@ -114,7 +114,7 @@ An explanation of each option is as follows
 
 -k `<keyspace>`:  This parameter is required and specifies the Keyspace you wish to monitor.  casstat will exit if -k is not set
 
--i `<interval> :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
+-i `<interval>` :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
 
 -e:   Prepends each line of output with the current epoch value.  This is useful in correlating data from multiple nodes together and avoiding date conversion
 
@@ -127,18 +127,18 @@ An explanation of each option is as follows
     Time        Rds/s RdLat Wrts/s WrtLat %user %system %idle %iowait %steal md0r/s w/s rMB/s wMB/s NetRxKb NetTxKb
     23:51:08      0   0.000     0  0.000  0.78     0.03 99.20  0.00    0.00   0.00 0.90 0.00  0.00     129     23
 
--l `<log_name>:  casstat scrapes the cassandra logs for interesting events.  For instance when a compaction completes you get the output below.  The -l option lets you redirect this output to a different file and reduces the clutter in the casstat output
+-l `<log_name>`:  casstat scrapes the cassandra logs for interesting events.  For instance when a compaction completes you get the output below.  The -l option lets you redirect this output to a different file and reduces the clutter in the casstat output
 
        23:20:44,945 <Compaction Completed>
 
 
--c `<Column Family> :  Specifies the Column family to monitor.   If none is specified then stats for the whole Keyspace will be displayed
+-c `<Column Family>` :  Specifies the Column family to monitor.   If none is specified then stats for the whole Keyspace will be displayed
 
 -x:   By default casstat will dump a banner in the output every 10 samples (see example below).  This option supresses this output
 
     Epoch       Rds/s   RdLat   Wrts/s  WrtLat  %user   %system %idle   %iowait %steal  md0r/s  w/s rMB/s   wMB/s   NetRxKb NetTxKb
 
--n `<number> :  By default casstat runs for ever, this parameter limits the number of samples emmited and then casstat will terminate
+-n `<number>` :  By default casstat runs for ever, this parameter limits the number of samples emmited and then casstat will terminate
 
 -r :   This parameter adds a column indicating the number of times a thread entered the Read Repair stage.  This value can be useful if the read-repair-chance parameter is non zero for the column family and you need an indication of the number of rows that need repair (for instance after a node restore).
 

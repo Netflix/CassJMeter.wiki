@@ -48,6 +48,39 @@ If Astyanax is selected then Consistencies  must be one of
 If Thrift is selected the equivalent options are ONE, TWO, THREE, QUORUM, EACH_QUORUM, LOCAL_QUORUM, ALL
 
 
+The Cassandra schema for the Keyspace must be available before running a JMeter test.  This can be achieved using the cassandra-cli tool e.g.
+
+   create keyspace Membership
+     with placement_strategy = 'NetworkTopologyStrategy'
+     and strategy_options = {us-east : 3}
+     and durable_writes = true;
+
+After this the schema for the Column Family can be created either through cassandra-cli or Jmeter itself.  For JMeter select Thread Group -> Config Element -> Schema Properties.  Note SchemaProperties must be after CassandraProperties.  The screen shot of SchemaProperties is below:
+
+[[/images/cass_schema.jpg]]
+
+The following options are available for the schema creation:
+
+* **column_family** The name of the column family to create
+
+* **comparator_type** Validator to use to validate and compare column names in the column family.  Options here are **AsciiType,BytesType,CounterColumnType,Int32Type,IntegerType,LexicalUUIDType,LongType,UTF8Type**
+
+* **default_validation_class** Validator to use for values in columns which are not listed in the column_metadata.  Options are the same as comparator_type
+
+* **key_validation_class** Validator to use for keys.  Options here are **AsciiType,BytesType,Int32Type,IntegerType,LexicalUUIDType,LongType,UTF8Type**
+
+* **keys_cached** Maximum number of keys to cache in memory. Valid values are either a double between 0 and 1 denoting what fraction should be cached. Or an absolute number of rows to cache
+
+* **read_repair_chance**  Probability (0.0-1.0) with which to perform read repairs for any read operation
+
+* **row_cache_provider**  Serializer to serialise the contents of the row and store it in native memory, i.e. off the JVM Heap
+
+* **rows_cached** Maximum number of rows whose entire contents we cache in memory. Either a double between 0 and 1 denoting what fraction should be cached. Or an absolute number of rows to cache
+
+* **strategy_options** 
+
+* **validator**   Validator to use for values for this column.  Options are the same as comparator_type
+
 
 # User defined data
 

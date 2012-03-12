@@ -122,9 +122,8 @@ An explanation of each option is as follows
 
 -t:   Prepends a timestamp to each line of output.  This is more human readable but harder to post-process
 
-    Time Rds/s RdLat Wrts/s WrtLat %user %system %idle %iowait %steal md0r/s w/s rMB/s wMB/s NetRxKb NetTxKb
-    23:51:08    0    0.000  0    0.000  ...
-    23:51:08 0  0.000 0  0.000  0.78 0.03 99.20 0.00 0.00 0.00 0.90 0.00 0.00 129 23
+    Time        Rds/s RdLat Wrts/s WrtLat %user %system %idle %iowait %steal md0r/s w/s rMB/s wMB/s NetRxKb NetTxKb
+    23:51:08      0  0.000 0  0.000  0.78 0.03 99.20 0.00 0.00 0.00 0.90 0.00 0.00 129 23
 
 -l <log_name>:  casstat scrapes the cassandra logs for interesting events.  For instance when a compaction completes you get the output below.  The -l option lets you redirect this output to a different file and reduces the clutter in the casstat output
 

@@ -12,19 +12,19 @@ Design
 Casstat is a bash script that calls other tools at regular intervals, compares the data 
 with its previous sample and normalizes it on a per second basis.  The tools it uses are
 
-* Cassandra nodetool cfstats to get Column Family performance data 
+* **nodetool cfstats** to get Column Family performance data 
 
-* nodetool tpstats to get internal state changes
+* **nodetool tpstats** to get internal state changes
 
-* nodetool cfhistograms to get 95th and 99th percentile response times
+* **nodetool cfhistograms** to get 95th and 99th percentile response times
 
-* nodetool compactionstats to get details on number and type of compactions
+* **nodetool compactionstats** to get details on number and type of compactions
 
-* iostat to get disk and cpu performance data
+* **iostat** to get disk and cpu performance data
 
-* ifconfig to calculate network bandwidth
+* **ifconfig** to calculate network bandwidth
 
-* The cassandra log for interesting events
+* The **cassandra log** for interesting events
 
 
 casstat assumes these tools are in the PATH

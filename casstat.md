@@ -114,6 +114,12 @@ An explanation of each option is as follows
 
 -k `<keyspace>`:  This parameter is required and specifies the Keyspace you wish to monitor.  casstat will exit if -k is not set
 
+-d: Location of log for scraping.  This must be specified or the logs will not be used
+
+-o: Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk such as sdb
+
+-f: Network interface to dump stats for 
+
 -i `<interval>` :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
 
 -e:   Prepends each line of output with the current epoch value.  This is useful in correlating data from multiple nodes together and avoiding date conversion
@@ -146,7 +152,7 @@ An explanation of each option is as follows
     ....      333     19      0
     ....      45     269      0
 
--p:  This parameter dumps statistics about the current executing and pending compactions.  The first field is always* Pen* - the number pending.  After that is a variable number of fields depending on the number of active compactions.  Compaction types can be one of 
+-p:  This parameter dumps statistics about the current executing and pending compactions.  The first field is always Pen - the number pending.  After that is a variable number of fields depending on the number of active compactions.  Compaction types can be one of 
 
     Min - Minor
     Maj - Major
@@ -168,8 +174,15 @@ In the example below there are two active minor compactions and one finishes aft
 
  -j:  This option dumps information on the Key Cache hit rate and the number of times threads were in the Read Stage or waiting to do so
 
--d: Location of log for scraping.  This must be specified or the logs will not be used
 
--o: Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk such as sdb
+Examples
+--------
 
--f: Network interface to dump stats for 
+Simplest form, just give Cassandra read and write stats and system utilization.  No disk or network stats
+
+    /tmp/casstat -k Membership
+
+
+Add an epoch to each line, monitor CF Customer in Keyspace Membership.  Calculate teh 95th and 99th response times and dump the number of compactions.   Display a sample every 5 seconds but supress the banner every 10 samples.  The Cassandra log is also specified as is the disk to monitor and the network interface
+
+    /tmp/casstat -i 5 -e -k Membership -c Customer -x -p -s -d /mnt/cass/logs/system.log  -o md0 -f eth0 

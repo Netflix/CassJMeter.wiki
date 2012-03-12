@@ -64,7 +64,7 @@ The second section is the breakdown of cpu time spent.  There is percent user, s
      1.52     0.46  97.84    0.01    0.16
      1.19     0.44  98.21    0.00    0.16
    
-The third section is the disk statistics on this node.  The disk to dump is specified with the -o parameter, this can be a stripe such as md0 or individual disks, only 1 is dumped
+The third section is the disk statistics on this node.  The disk to dump is specified with the -o option, this can be a stripe such as md0 or individual disks, only 1 is dumped.  If no disk is specified then "---" will be emmited for these fields.
 
     md0r/s  w/s     rMB/s   wMB/s
      0.00   0.40    0.00    0.00
@@ -75,7 +75,7 @@ The third section is the disk statistics on this node.  The disk to dump is spec
      0.00   0.80    0.00    0.00
      0.00   0.30    0.00    0.00
 
-The final default section is Network Bandwidth in Kilo-bits per second
+The final default section is Network Bandwidth in Kilo-bits per second.  The network interface is specified using the -f option.  If no network interface is specified then "---" will be emmited for these fields.
 
     NetRxKb NetTxKb
     23866   51476
@@ -112,27 +112,21 @@ casstat -h for command line options
 
 An explanation of each option is as follows
 
--i <interval> :  By default casstat samples at a rate of 10 seconds.  
-                 Use this option to change the sampling interval.  The minimum allowed is 2 seconds
+-i <interval> :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
 
--e:   Prepends each line of output with the current epoch value.  This is useful in 
-               correlating data from multiple nodes together avoiding all the conversion 
-               of dates
+-e:   Prepends each line of output with the current epoch value.  This is useful in correlating data from multiple nodes together avoiding all the conversion of dates
 
        Epoch       Rds/s   RdLat   Wrts/s  .....
        1320249291  138 62.997  1620    ....
        1320249301  129 94.332  1804    ....
 
--t:   Prepends a timestamp to each line of output.  This is more 
-        human readable but harder to post-process
+-t:   Prepends a timestamp to each line of output.  This is more human readable but harder to post-process
 
-Time Rds/s RdLat Wrts/s WrtLat %user %system %idle %iowait %steal md0r/s w/s rMB/s wMB/s NetRxKb NetTxKb
-23:51:08    0    0.000  0    0.000  ...
-23:51:08 0  0.000 0  0.000  0.78 0.03 99.20 0.00 0.00 0.00 0.90 0.00 0.00 129 23
+    Time Rds/s RdLat Wrts/s WrtLat %user %system %idle %iowait %steal md0r/s w/s rMB/s wMB/s NetRxKb NetTxKb
+    23:51:08    0    0.000  0    0.000  ...
+    23:51:08 0  0.000 0  0.000  0.78 0.03 99.20 0.00 0.00 0.00 0.90 0.00 0.00 129 23
 
--l <log_name>:  casstat scrapes the cassandra logs for interesting events.  
-       For instance when a compaction completes you get the output below.  
-       The -l option lets you redirect this output to a different file.  t reduces the clutter in the casstat output
+-l <log_name>:  casstat scrapes the cassandra logs for interesting events.  For instance when a compaction completes you get the output below.  The -l option lets you redirect this output to a different file and reduces the clutter in the casstat output
 
        23:20:44,945 <Compaction Completed>
 

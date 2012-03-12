@@ -43,7 +43,7 @@ Sections of casstat output
 --------------------------
 casstat has a number of default sections that are always emmited - see the options section for on turning out optional extra stats.  
 
-The first section is Reads and Writes per second on this node and the average latency in milliseconds of these transactions.  Note this is average since cluster boot time.  It also provides 99th and 95th percentiles as well, see below.  In this example there are only reads occurring on this node with an average latency of 0.1 - 0.2ms
+The first section is Cassandra Reads and Writes per second on this node and the average latency in milliseconds of these transactions.  Note this is average since cluster boot time.  It can also provides 99th and 95th percentiles as well, see below.  In this example there are only reads occurring on this node with an average latency of 0.1 - 0.2ms
 
     Epoch      Rds/s   RdLat   Wrts/s  WrtLat
     1320279185 553     0.219    0      0.000
@@ -114,11 +114,11 @@ An explanation of each option is as follows
 
 -k `<keyspace>`:  This parameter is required and specifies the Keyspace you wish to monitor.  casstat will exit if -k is not set
 
--d: Location of log for scraping.  This must be specified or the logs will not be used
+-d `<file location>`:  Location of log for scraping.  This must be specified or the logs will not be used
 
--o: Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk such as sdb
+-o `<disk name>`:  Disk to dump the iostat statistics.  Can be a stripe such as md0 or a individual disk such as sdb
 
--f: Network interface to dump stats for 
+-f `<interface name>`:  Network interface to dump stats for 
 
 -i `<interval>` :  By default casstat samples at a rate of 10 seconds.  Use this option to change the sampling interval.  The minimum allowed is 2 seconds
 

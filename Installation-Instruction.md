@@ -17,7 +17,7 @@ Untar /unzip to a ~/jmeter
 
 `cp -Rf  ~/CassJMeter/target/CassJMeter-0.1-SNAPSHOT.jar lib/ext/`
 
-`cp -Rf ~/CassJMeter /target/dependency/* lib/`
+`cp -Rf ~/CassJMeter/target/dependency/* lib/`
 
 You are all set, You can start the JMeter UI by running 
 `cd ~/jmeter; bin/jmeter`

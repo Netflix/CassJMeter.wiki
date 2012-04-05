@@ -25,7 +25,7 @@ Important note - when changing the values in these fields click the downarrow bu
 
 * **cassandraServers** defines the Cassandra server names JMeter will communicate with, these can be IP addresses or fully qualified names.  You need to also include the rpc_port (as defined in cassandra.yaml) on which Cassandra is listening for Thrift clients - in this example 7102.  Format is **server_name:port**.  You do not have to list all the servers in the cluster, one is the minimum requirement.  This list is essentially the Cassandra co-ordinator nodes that will be used.
 
-* **clientType** defines the communication protocol, this can be Astyanax or Thrift.  For Astyanax as in the example below enter **com.netflix.jmeter.connections.AstyanaxConnection**.  For Thrift use **com.netflix.jmeter.connections.thrift.ThriftConnection**. 
+* **clientType** defines the communication protocol, this can be Astyanax or Thrift.  For Astyanax as in the example below enter **com.netflix.jmeter.connections.a6x.AstyanaxConnection**.  For Thrift use **com.netflix.jmeter.connections.thrift.ThriftConnection**. 
 
 * **clusterName** is the cluster name as defined by field cluster_name in the cassandra.yaml file
 
